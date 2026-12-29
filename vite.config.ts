@@ -13,5 +13,7 @@ export default defineConfig({
     __RIOT_NAMES__: JSON.stringify(on(process.env['DL_RIOT_NAMES'])),
   },
   build: { outDir: process.env['DL_OUT_DIR'] ?? 'dist', emptyOutDir: true },
-  test: { globals: true, include: ['tests/**/*.test.ts', 'riot/**/*.test.ts'], testTimeout: 120_000 },
+  // Test files run one after another. One test rebuilds the dist folders while another reads them
+  // (the leak check); run side by side, the reader could hit a file mid-rewrite and fail at random.
+  test: { globals: true, include: ['tests/**/*.test.ts', 'riot/**/*.test.ts'], testTimeout: 120_000, fileParallelism: false },
 });
