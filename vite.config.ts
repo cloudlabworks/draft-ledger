@@ -1,0 +1,15 @@
+import { defineConfig } from 'vitest/config';
+
+// Build flags. Both default to on; set to 0 to leave the feature out of the bundle.
+//   DL_SPONSOR_LOADER  the button that reads the hackathon sponsor's tables (off for any public hosting)
+//   DL_RIOT_NAMES      the champion name list under riot/ (off for a build with no Riot content)
+const on = (v: string | undefined): boolean => v !== '0';
+
+export default defineConfig({
+  define: {
+    __SPONSOR_LOADER__: JSON.stringify(on(process.env['DL_SPONSOR_LOADER'])),
+    __RIOT_NAMES__: JSON.stringify(on(process.env['DL_RIOT_NAMES'])),
+  },
+  build: { outDir: process.env['DL_OUT_DIR'] ?? 'dist', emptyOutDir: true },
+  test: { globals: true, include: ['tests/**/*.test.ts', 'riot/**/*.test.ts'], testTimeout: 120_000 },
+});
