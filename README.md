@@ -104,6 +104,9 @@ JetBrains tools did the following:
   own report is in `docs/junie/`. That is all the code Junie wrote; everything else is as
   described above.
 
+A longer account of who did what, including what did not work, is in
+[AI_SHOWCASE.md](AI_SHOWCASE.md).
+
 This repository began as a single-commit export of the project at version 0.1.0; changes
 since then are ordinary commits. The step-by-step commit history behind the list above
 is kept by the entrant and is not part of this repository.
