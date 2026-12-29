@@ -46,6 +46,7 @@ input.pick.unknown { border-color: var(--warn); background: #fbf3e2; }
 .left { font-weight: 700; white-space: nowrap; color: var(--ok); }
 .left.low { color: var(--warn); }
 .left.out { color: var(--bad); }
+.left.none { color: var(--muted); font-weight: 400; }
 td.likely { font-weight: 600; }
 .n { color: var(--muted); font-weight: 400; font-size: 0.8em; }
 .note { color: var(--muted); font-size: 0.82rem; margin: 10px 0 0; max-width: 95ch; }

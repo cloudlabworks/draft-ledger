@@ -100,12 +100,14 @@ export function renderBoard(root: HTMLElement, initial: BoardData, hooks: BoardH
       .map((p) => {
         const pool = history.pool(p.player);
         const open = pool.filter((e) => !locked.has(e.champion));
-        const cls = open.length === 0 ? 'left out' : open.length <= 2 ? 'left low' : 'left';
+        // A player with no recorded games has nothing to run out of: say so in neutral text, not as a red count.
+        const cls = pool.length === 0 ? 'left none' : open.length === 0 ? 'left out' : open.length <= 2 ? 'left low' : 'left';
+        const count = pool.length === 0 ? 'no recorded games' : `${open.length} of ${pool.length} left`;
         const chips = pool
           .map((e) => `<span class="chip${locked.has(e.champion) ? ' gone' : ''}" title="last played ${esc(e.lastPlayed.slice(0, 10))}">${esc(e.champion)} &times;${e.games}</span>`)
           .join('');
         const likely = suggest?.rank({ player: p.player, locked, at: Date.parse(series.date) }, 3) ?? [];
-        return `<tr><th scope="row">${esc(label(p.player))}</th><td class="${cls}">${open.length} of ${pool.length} left</td><td class="likely">${likely.length ? esc(likely.join(', ')) : 'no recent games'}</td><td><div class="chips">${chips || 'no recorded games'}</div></td></tr>`;
+        return `<tr><th scope="row">${esc(label(p.player))}</th><td class="${cls}">${count}</td><td class="likely">${likely.length ? esc(likely.join(', ')) : 'no recent games'}</td><td><div class="chips">${chips || 'no recorded games'}</div></td></tr>`;
       })
       .join('');
     return `<h3>${esc(label(team))}</h3><table><thead><tr><th>Player</th><th>Pool</th><th>Short list of 3</th><th>Most played (struck through: unavailable)</th></tr></thead><tbody>${rows}</tbody></table>`;
