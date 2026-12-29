@@ -43,6 +43,9 @@ npm test           # unit tests
 npm run build      # type check and production build into dist/
 ```
 
+In a copy without git history (for example a ZIP download), `npm test` skips two checks
+that read the history and says so; a clone runs all of them.
+
 The page opens on a synthetic sample: invented teams, players and champion labels.
 
 ### Build variants

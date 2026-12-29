@@ -25,6 +25,15 @@ if (!noIds && ids.length === 0) {
   process.exit(2);
 }
 
+// The check reads git's file list and the commit history, so it only runs inside a git repository.
+const inGit = (() => {
+  try { return execFileSync('git', ['rev-parse', '--is-inside-work-tree'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() === 'true'; } catch { return false; }
+})();
+if (!inGit) {
+  console.error('LEAK CHECK NOT RUN: this directory is not a git repository. The check reads the tracked files and the commit history, so it needs a clone of the repository, not a copy without history (for example a ZIP download).');
+  process.exit(2);
+}
+
 const tracked = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' }).split('\n').filter(Boolean);
 const walk = (d) => (existsSync(d) ? readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; }) : []);
 const files = [...tracked, ...walk('dist'), ...walk('dist-hosted'), ...walk('dist-hosted-plain')].filter((f) => existsSync(f) && f !== 'package-lock.json' && f !== 'scripts/leak-check.mjs');
