@@ -98,8 +98,9 @@ JetBrains tools did the following:
   own report is in `docs/junie/`. That is all the code Junie wrote; everything else is as
   described above.
 
-This repository is a single-commit export of the project. The step-by-step commit
-history behind the list above is kept by the entrant and is not part of this repository.
+This repository began as a single-commit export of the project at version 0.1.0; changes
+since then are ordinary commits. The step-by-step commit history behind the list above
+is kept by the entrant and is not part of this repository.
 
 ## Known gaps
 

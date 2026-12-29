@@ -6,6 +6,8 @@ import { defineConfig } from 'vitest/config';
 const on = (v: string | undefined): boolean => v !== '0';
 
 export default defineConfig({
+  // Relative asset paths, so the build works at a site root and under a sub-path (GitHub Pages).
+  base: './',
   define: {
     __SPONSOR_LOADER__: JSON.stringify(on(process.env['DL_SPONSOR_LOADER'])),
     __RIOT_NAMES__: JSON.stringify(on(process.env['DL_RIOT_NAMES'])),
