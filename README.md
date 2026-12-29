@@ -5,7 +5,10 @@ already used, what each player has left, and a short list of what they are likel
 reach for next.
 
 Built for the Cloud9 x JetBrains "Sky's The Limit" Hackathon 2026, category 2
-(draft management). Status: work in progress.
+(draft management).
+
+**Live demo:** https://cloudlabworks.github.io/draft-ledger/ (sample data; load your own
+CSV to use it on real games).
 
 ## The problem
 
@@ -107,8 +110,8 @@ is kept by the entrant and is not part of this repository.
 
 ## Known gaps
 
-No hosted demo yet. Roles are not shown, because
-the sponsor's tables do not carry them.
+Roles are not shown, because the sponsor's tables do not carry them. The hosted demo
+leaves out the sponsor-data button, so it shows the sample and your own CSV only.
 
 ## License
 
